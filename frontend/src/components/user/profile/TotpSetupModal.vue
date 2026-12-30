@@ -3,9 +3,9 @@
     <div class="flex min-h-full items-center justify-center p-4">
       <div class="fixed inset-0 bg-black/50 transition-opacity" @click="$emit('close')"></div>
 
-      <div class="relative w-full max-w-md transform rounded-xl bg-white p-6 shadow-xl transition-all dark:bg-dark-800">
+      <div class="relative w-full max-w-md transform rounded-xl bg-white p-4 shadow-xl transition-all dark:bg-dark-800">
         <!-- Header -->
-        <div class="mb-6 text-center">
+        <div class="mb-3 text-center">
           <h3 class="text-xl font-semibold text-gray-900 dark:text-white">
             {{ t('profile.totp.setupTitle') }}
           </h3>
@@ -15,7 +15,7 @@
         </div>
 
         <!-- Step 0: Identity Verification -->
-        <div v-if="step === 0" class="space-y-6">
+        <div v-if="step === 0" class="space-y-3">
           <!-- Loading verification method -->
           <div v-if="methodLoading" class="flex items-center justify-center py-8">
             <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500"></div>
@@ -78,7 +78,7 @@
         </div>
 
         <!-- Step 1: Show QR Code -->
-        <div v-if="step === 1" class="space-y-6">
+        <div v-if="step === 1" class="space-y-3">
           <!-- QR Code and Secret -->
           <template v-if="setupData">
             <div class="flex justify-center">
@@ -124,9 +124,9 @@
         </div>
 
         <!-- Step 2: Verify Code -->
-        <div v-if="step === 2" class="space-y-6">
+        <div v-if="step === 2" class="space-y-3">
           <form @submit.prevent="handleVerify">
-            <div class="mb-6">
+            <div class="mb-3">
               <label class="input-label text-center block mb-3">
                 {{ t('profile.totp.enterCode') }}
               </label>

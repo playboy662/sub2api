@@ -3,6 +3,41 @@
 @tailwind utilities;
 
 @layer base {
+  /* RelayAPI portal blue, light surfaces and navy dark mode. */
+  html.console-theme {
+    --console-brand-50: 237 244 255;
+    --console-brand-100: 219 234 255;
+    --console-brand-200: 190 216 255;
+    --console-brand-300: 157 202 255;
+    --console-brand-400: 114 181 255;
+    --console-brand-500: 47 107 230;
+    --console-brand-600: 36 98 232;
+    --console-brand-700: 27 76 191;
+    --console-brand-800: 23 62 150;
+    --console-brand-900: 19 51 114;
+    --console-brand-950: 12 39 96;
+    --console-neutral-50: 246 248 252;
+    --console-neutral-100: 237 242 249;
+    --console-neutral-200: 220 228 240;
+    --console-neutral-300: 194 207 225;
+    --console-neutral-400: 137 155 181;
+    --console-neutral-500: 92 111 139;
+    --console-neutral-600: 66 85 113;
+    --console-neutral-700: 48 67 95;
+    --console-neutral-800: 28 47 75;
+    --console-neutral-900: 16 32 58;
+    --console-neutral-950: 8 21 42;
+    --console-navy-300: 198 215 245;
+    --console-navy-400: 169 188 220;
+    --console-navy-500: 130 152 187;
+    --console-navy-600: 60 82 117;
+    --console-navy-700: 39 61 95;
+    --console-navy-800: 16 32 58;
+    --console-navy-900: 8 21 42;
+    --console-navy-950: 3 9 25;
+    accent-color: rgb(var(--console-brand-600));
+  }
+
   * {
     @apply border-gray-200 dark:border-dark-700;
   }
@@ -77,6 +112,10 @@
     @apply focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:ring-offset-2;
     @apply disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50;
     @apply active:scale-[0.98];
+  }
+
+  .console-theme .btn-primary {
+    @apply bg-none bg-primary-600 hover:bg-primary-700;
   }
 
   .btn-primary {
@@ -218,7 +257,7 @@
   .glass-card {
     @apply bg-white/70 dark:bg-dark-800/70;
     @apply backdrop-blur-xl;
-    @apply rounded-2xl;
+    @apply rounded-xl;
     @apply border border-white/20 dark:border-dark-700/50;
     @apply shadow-glass;
     @apply transition-all duration-300;
@@ -227,7 +266,7 @@
   /* ============ 卡片样式 ============ */
   .card {
     @apply bg-white dark:bg-dark-800/50;
-    @apply rounded-2xl;
+    @apply rounded-xl;
     @apply border border-gray-100 dark:border-dark-700/50;
     @apply shadow-card;
     @apply transition-all duration-300;
@@ -257,6 +296,16 @@
   .card-footer {
     @apply border-t border-gray-100 dark:border-dark-700;
     @apply px-6 py-4;
+  }
+
+  .console-theme .card-header,
+  .console-theme .card-footer {
+    @apply px-4 py-2.5;
+  }
+
+  .console-theme .card-body,
+  .console-theme .stat-card {
+    @apply p-3;
   }
 
   /* ============ 统计卡片 ============ */
@@ -547,8 +596,8 @@
   }
 
   .sidebar-header {
-    @apply h-16 px-6;
-    @apply flex items-center gap-3;
+    @apply h-14 px-4 lg:px-3;
+    @apply flex items-center gap-3 lg:gap-2;
     @apply border-b border-gray-100 dark:border-dark-800;
     transition:
       padding 0.2s ease,
@@ -556,19 +605,19 @@
   }
 
   .sidebar-nav {
-    @apply flex-1 overflow-y-auto px-3 py-4;
+    @apply flex-1 overflow-y-auto px-2.5 py-3 lg:px-2 lg:py-2;
   }
 
   .sidebar-link {
-    @apply flex items-center gap-3 rounded-xl py-2.5;
+    @apply flex items-center gap-2.5 rounded-lg py-2 lg:py-1.5;
     @apply overflow-hidden;
     @apply text-sm font-medium;
     @apply text-gray-600 dark:text-dark-300;
     @apply transition-all duration-200;
     @apply hover:bg-gray-100 dark:hover:bg-dark-800;
     @apply hover:text-gray-900 dark:hover:text-white;
-    padding-left: 1.0625rem;
-    padding-right: 0.875rem;
+    padding-left: 0.75rem;
+    padding-right: 0.625rem;
   }
 
   .sidebar-link-active {
@@ -578,7 +627,7 @@
   }
 
   .sidebar-section {
-    @apply mb-6;
+    @apply mb-4 lg:mb-2;
   }
 
   .sidebar-section-title {

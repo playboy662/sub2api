@@ -1,6 +1,6 @@
 <template>
   <AppLayout>
-    <div class="mx-auto max-w-6xl space-y-6">
+    <div class="mx-auto max-w-screen-2xl space-y-3">
       <!-- Loading State -->
       <div v-if="loading" class="flex items-center justify-center py-12">
         <div
@@ -9,7 +9,7 @@
       </div>
 
       <!-- Settings Form -->
-      <form v-else @submit.prevent="saveSettings" class="space-y-6" novalidate>
+      <form v-else @submit.prevent="saveSettings" class="space-y-3" novalidate>
         <!-- Tab Navigation -->
         <div class="settings-tabs-shell">
           <nav
@@ -45,13 +45,13 @@
         </div>
 
         <!-- Tab: Security — Admin API Key -->
-        <div v-show="activeTab === 'security'" class="space-y-6">
+        <div v-show="activeTab === 'security'" class="space-y-3">
           <AdminAccessKeysSettings />
           <!-- 已有全权密钥只提供轮换和删除入口。 -->
           <details v-if="adminApiKeyExists" class="card">
-            <summary class="cursor-pointer px-6 py-4 font-medium">{{ t("adminAccessKeys.legacy") }}</summary>
+            <summary class="cursor-pointer px-4 py-3 font-medium">{{ t("adminAccessKeys.legacy") }}</summary>
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.adminApiKey.title") }}
@@ -60,7 +60,7 @@
                 {{ t("admin.settings.adminApiKey.description") }}
               </p>
             </div>
-            <div class="space-y-4 p-6">
+            <div class="space-y-3 p-4">
               <!-- Security Warning -->
               <div
                 class="rounded-lg border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-900/20"
@@ -89,7 +89,7 @@
               </div>
 
               <!-- Key Exists -->
-              <div v-else class="space-y-4">
+              <div v-else class="space-y-3">
                 <div class="flex items-center justify-between">
                   <div>
                     <label
@@ -162,11 +162,11 @@
         <!-- /Tab: Security — Admin API Key -->
 
         <!-- Tab: Gateway -->
-        <div v-show="activeTab === 'gateway'" class="space-y-6">
+        <div v-show="activeTab === 'gateway'" class="space-y-3">
           <!-- Overload Cooldown (529) Settings -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.overloadCooldown.title") }}
@@ -175,7 +175,7 @@
                 {{ t("admin.settings.overloadCooldown.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <div
                 v-if="overloadCooldownLoading"
                 class="flex items-center gap-2 text-gray-500"
@@ -201,7 +201,7 @@
 
                 <div
                   v-if="overloadCooldownForm.enabled"
-                  class="space-y-4 border-t border-gray-100 pt-4 dark:border-dark-700"
+                  class="space-y-3 border-t border-gray-100 pt-4 dark:border-dark-700"
                 >
                   <div>
                     <label
@@ -267,7 +267,7 @@
           <!-- Rate Limit Cooldown (429) Settings -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.rateLimit429Cooldown.title") }}
@@ -276,7 +276,7 @@
                 {{ t("admin.settings.rateLimit429Cooldown.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <div
                 v-if="rateLimit429CooldownLoading"
                 class="flex items-center gap-2 text-gray-500"
@@ -302,7 +302,7 @@
 
                 <div
                   v-if="rateLimit429CooldownForm.enabled"
-                  class="space-y-4 border-t border-gray-100 pt-4 dark:border-dark-700"
+                  class="space-y-3 border-t border-gray-100 pt-4 dark:border-dark-700"
                 >
                   <div>
                     <label
@@ -374,7 +374,7 @@
           <!-- Stream Timeout Settings -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.streamTimeout.title") }}
@@ -383,7 +383,7 @@
                 {{ t("admin.settings.streamTimeout.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <!-- Loading State -->
               <div
                 v-if="streamTimeoutLoading"
@@ -412,7 +412,7 @@
                 <!-- Settings - Only show when enabled -->
                 <div
                   v-if="streamTimeoutForm.enabled"
-                  class="space-y-4 border-t border-gray-100 pt-4 dark:border-dark-700"
+                  class="space-y-3 border-t border-gray-100 pt-4 dark:border-dark-700"
                 >
                   <!-- Action -->
                   <div>
@@ -554,7 +554,7 @@
           <!-- Request Rectifier Settings -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.rectifier.title") }}
@@ -563,7 +563,7 @@
                 {{ t("admin.settings.rectifier.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <!-- Loading State -->
               <div
                 v-if="rectifierLoading"
@@ -592,7 +592,7 @@
                 <!-- Sub-toggles (only show when master is enabled) -->
                 <div
                   v-if="rectifierForm.enabled"
-                  class="space-y-4 border-t border-gray-100 pt-4 dark:border-dark-700"
+                  class="space-y-3 border-t border-gray-100 pt-4 dark:border-dark-700"
                 >
                   <!-- Thinking Signature Rectifier -->
                   <div class="flex items-center justify-between">
@@ -753,7 +753,7 @@
           <!-- Beta Policy Settings -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.betaPolicy.title") }}
@@ -762,7 +762,7 @@
                 {{ t("admin.settings.betaPolicy.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <!-- Loading State -->
               <div
                 v-if="betaPolicyLoading"
@@ -794,7 +794,7 @@
                     </span>
                   </div>
 
-                  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <!-- Action -->
                     <div>
                       <label
@@ -1032,7 +1032,7 @@
           <!-- OpenAI Fast/Flex Policy Settings -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.openaiFastPolicy.title") }}
@@ -1041,11 +1041,11 @@
                 {{ t("admin.settings.openaiFastPolicy.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <!-- Empty state -->
               <div
                 v-if="openaiFastPolicyForm.rules.length === 0"
-                class="rounded-lg border border-dashed border-gray-200 p-6 text-center text-sm text-gray-500 dark:border-dark-600 dark:text-gray-400"
+                class="rounded-lg border border-dashed border-gray-200 p-4 text-center text-sm text-gray-500 dark:border-dark-600 dark:text-gray-400"
               >
                 {{ t("admin.settings.openaiFastPolicy.empty") }}
               </div>
@@ -1129,7 +1129,7 @@
                   </template>
                 </div>
 
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
                   <!-- Service Tier -->
                   <div>
                     <label
@@ -1382,11 +1382,11 @@
         <!-- /Tab: Gateway -->
 
         <!-- Tab: Security — Registration, Turnstile, LinuxDo -->
-        <div v-show="activeTab === 'security'" class="space-y-6">
+        <div v-show="activeTab === 'security'" class="space-y-3">
           <!-- Registration Settings -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.registration.title") }}
@@ -1395,7 +1395,7 @@
                 {{ t("admin.settings.registration.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <!-- Enable Registration -->
               <div class="flex items-center justify-between">
                 <div>
@@ -1636,7 +1636,7 @@
                 class="border-t border-gray-100 pt-4 dark:border-dark-700"
                 data-testid="passkey-settings"
               >
-                <div class="flex items-start justify-between gap-4">
+                <div class="flex items-start justify-between gap-3">
                   <div>
                     <label class="font-medium text-gray-900 dark:text-white">{{
                       t("admin.settings.security.passkey")
@@ -1745,7 +1745,7 @@
           <!-- API Key IP ACL Settings -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.apiKeyAcl.title") }}
@@ -1754,8 +1754,8 @@
                 {{ t("admin.settings.apiKeyAcl.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
-              <div class="flex items-center justify-between gap-4">
+            <div class="space-y-3 p-4">
+              <div class="flex items-center justify-between gap-3">
                 <div>
                   <label class="font-medium text-gray-900 dark:text-white">
                     {{ t("admin.settings.apiKeyAcl.trustForwardedIp") }}
@@ -1832,7 +1832,7 @@
           <!-- Panel API Rate Limit Settings -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <div class="flex items-center gap-2">
                 <Icon
@@ -1848,7 +1848,7 @@
                 {{ t("admin.settings.panelRateLimit.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <div
                 v-if="panelRateLimitLoading"
                 class="flex items-center gap-2 text-gray-500"
@@ -1890,9 +1890,9 @@
 
                 <div
                   v-if="panelRateLimitForm.enabled"
-                  class="space-y-5 border-t border-gray-100 pt-4 dark:border-dark-700"
+                  class="space-y-3 border-t border-gray-100 pt-4 dark:border-dark-700"
                 >
-                  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                       <label
                         class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -2023,7 +2023,7 @@
           <!-- 人机验证 Settings -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.captcha.title") }}
@@ -2032,7 +2032,7 @@
                 {{ t("admin.settings.captcha.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <!-- Enable Captcha -->
               <div class="flex items-center justify-between">
                 <div>
@@ -2055,7 +2055,7 @@
                 class="border-t border-gray-100 pt-4 dark:border-dark-700"
               >
                 <!-- Provider Selector -->
-                <div class="mb-6">
+                <div class="mb-3">
                   <label
                     class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
                   >
@@ -2109,7 +2109,7 @@
                 <!-- Cloudflare Turnstile fields -->
                 <div
                   v-if="captchaProviderSelection === 'turnstile'"
-                  class="grid grid-cols-1 gap-6"
+                  class="grid grid-cols-1 gap-3"
                 >
                   <div>
                     <label
@@ -2161,7 +2161,7 @@
 
                 <!-- Tencent Captcha fields -->
                 <div v-else-if="captchaProviderSelection === 'tencent'">
-                  <div class="mb-6 max-w-sm">
+                  <div class="mb-3 max-w-sm">
                     <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
                       {{ t("admin.settings.tencentCaptcha.region") }}
                     </label>
@@ -2197,7 +2197,7 @@
                       {{ t("admin.settings.tencentCaptcha.regionHint") }}
                     </p>
                   </div>
-                  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                  <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                     <div class="md:col-span-2">
                       <h3 class="text-sm font-semibold text-gray-900 dark:text-white">
                         {{ t("admin.settings.tencentCaptcha.appCredentialsTitle") }}
@@ -2272,7 +2272,7 @@
                       </p>
                     </div>
                   </div>
-                  <p class="mt-5 text-xs text-gray-500 dark:text-gray-400">
+                  <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">
                     {{ t("admin.settings.tencentCaptcha.camPermissionHint") }}
                   </p>
                   <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
@@ -2307,8 +2307,8 @@
                 </div>
 
                 <!-- Aliyun Captcha 2.0 fields -->
-                <div v-else class="grid grid-cols-1 gap-6">
-                  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div v-else class="grid grid-cols-1 gap-3">
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                       <label
                         class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -2427,7 +2427,7 @@
           <!-- LinuxDo Connect OAuth 登录 -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.linuxdo.title") }}
@@ -2436,7 +2436,7 @@
                 {{ t("admin.settings.linuxdo.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <div class="flex items-center justify-between">
                 <div>
                   <label class="font-medium text-gray-900 dark:text-white">{{
@@ -2453,7 +2453,7 @@
                 v-if="form.linuxdo_connect_enabled"
                 class="border-t border-gray-100 pt-4 dark:border-dark-700"
               >
-                <div class="grid grid-cols-1 gap-6">
+                <div class="grid grid-cols-1 gap-3">
                   <div>
                     <label
                       class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -2545,7 +2545,7 @@
           <!-- GitHub / Google 邮箱快捷登录 -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ localText("邮箱快捷登录", "Email OAuth Sign-in") }}
@@ -2559,10 +2559,10 @@
                 }}
               </p>
             </div>
-            <div class="space-y-6 p-6">
-              <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+            <div class="space-y-3 p-4">
+              <div class="grid grid-cols-1 gap-3 xl:grid-cols-2">
                 <div class="rounded-lg border border-gray-200 p-4 dark:border-dark-700">
-                  <div class="flex items-start justify-between gap-4">
+                  <div class="flex items-start justify-between gap-3">
                     <div>
                       <h3 class="font-medium text-gray-900 dark:text-white">
                         GitHub
@@ -2579,7 +2579,7 @@
                     <Toggle v-model="form.github_oauth_enabled" />
                   </div>
 
-                  <div v-if="form.github_oauth_enabled" class="mt-4 space-y-4">
+                  <div v-if="form.github_oauth_enabled" class="mt-4 space-y-3">
                     <div class="rounded-lg bg-gray-50 px-3 py-2 text-xs text-gray-600 dark:bg-dark-800 dark:text-gray-300">
                       <template v-if="isZhLocale">
                         开通引导：GitHub Settings → Developer settings →
@@ -2605,7 +2605,7 @@
                       </template>
                     </div>
 
-                    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                    <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
                       <div>
                         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">Client ID</label>
                         <input
@@ -2672,7 +2672,7 @@
                 </div>
 
                 <div class="rounded-lg border border-gray-200 p-4 dark:border-dark-700">
-                  <div class="flex items-start justify-between gap-4">
+                  <div class="flex items-start justify-between gap-3">
                     <div>
                       <h3 class="font-medium text-gray-900 dark:text-white">
                         Google
@@ -2689,7 +2689,7 @@
                     <Toggle v-model="form.google_oauth_enabled" />
                   </div>
 
-                  <div v-if="form.google_oauth_enabled" class="mt-4 space-y-4">
+                  <div v-if="form.google_oauth_enabled" class="mt-4 space-y-3">
                     <div class="rounded-lg bg-gray-50 px-3 py-2 text-xs text-gray-600 dark:bg-dark-800 dark:text-gray-300">
                       {{
                         localText(
@@ -2699,7 +2699,7 @@
                       }}
                     </div>
 
-                    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                    <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
                       <div>
                         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">Client ID</label>
                         <input
@@ -2771,7 +2771,7 @@
           <!-- WeChat Connect OAuth 登录 -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.wechatConnect.title") }}
@@ -2780,7 +2780,7 @@
                 {{ t("admin.settings.wechatConnect.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <div class="flex items-center justify-between">
                 <div>
                   <label class="font-medium text-gray-900 dark:text-white">{{
@@ -2798,13 +2798,13 @@
 
               <div
                 v-if="form.wechat_connect_enabled"
-                class="space-y-6 border-t border-gray-100 pt-4 dark:border-dark-700"
+                class="space-y-3 border-t border-gray-100 pt-4 dark:border-dark-700"
               >
-                <div class="space-y-4">
+                <div class="space-y-3">
                   <div
                     class="rounded-lg border border-gray-200 p-4 dark:border-dark-700"
                   >
-                    <div class="flex items-start justify-between gap-4">
+                    <div class="flex items-start justify-between gap-3">
                       <div>
                         <h3 class="font-medium text-gray-900 dark:text-white">
                           {{ localText("PC 应用", "PC App") }}
@@ -2826,7 +2826,7 @@
                     </div>
                     <div
                       v-if="form.wechat_connect_open_enabled"
-                      class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2"
+                      class="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2"
                     >
                       <div>
                         <label
@@ -2877,7 +2877,7 @@
                   <div
                     class="rounded-lg border border-gray-200 p-4 dark:border-dark-700"
                   >
-                    <div class="flex items-start justify-between gap-4">
+                    <div class="flex items-start justify-between gap-3">
                       <div>
                         <h3 class="font-medium text-gray-900 dark:text-white">
                           {{ localText("公众号", "Official Account") }}
@@ -2899,7 +2899,7 @@
                     </div>
                     <div
                       v-if="form.wechat_connect_mp_enabled"
-                      class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2"
+                      class="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2"
                     >
                       <div>
                         <label
@@ -2955,7 +2955,7 @@
                   <div
                     class="rounded-lg border border-gray-200 p-4 dark:border-dark-700"
                   >
-                    <div class="flex items-start justify-between gap-4">
+                    <div class="flex items-start justify-between gap-3">
                       <div>
                         <h3 class="font-medium text-gray-900 dark:text-white">
                           {{ localText("移动应用", "Mobile App") }}
@@ -2977,7 +2977,7 @@
                     </div>
                     <div
                       v-if="form.wechat_connect_mobile_enabled"
-                      class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2"
+                      class="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2"
                     >
                       <div>
                         <label
@@ -3042,7 +3042,7 @@
                   }}
                 </div>
 
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
                   <div>
                     <label
                       class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -3113,7 +3113,7 @@
           <!-- DingTalk Connect OAuth 登录 -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.dingtalk.title") }}
@@ -3122,7 +3122,7 @@
                 {{ t("admin.settings.dingtalk.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <div class="flex items-center justify-between">
                 <div>
                   <label class="font-medium text-gray-900 dark:text-white">{{
@@ -3139,7 +3139,7 @@
                 v-if="form.dingtalk_connect_enabled"
                 class="border-t border-gray-100 pt-4 dark:border-dark-700"
               >
-                <div class="grid grid-cols-1 gap-6">
+                <div class="grid grid-cols-1 gap-3">
                   <div>
                     <label
                       class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -3401,7 +3401,7 @@
           <!-- Generic OIDC OAuth 登录 -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.oidc.title") }}
@@ -3410,7 +3410,7 @@
                 {{ t("admin.settings.oidc.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <div class="flex items-center justify-between">
                 <div>
                   <label class="font-medium text-gray-900 dark:text-white">{{
@@ -3425,9 +3425,9 @@
 
               <div
                 v-if="form.oidc_connect_enabled"
-                class="space-y-6 border-t border-gray-100 pt-4 dark:border-dark-700"
+                class="space-y-3 border-t border-gray-100 pt-4 dark:border-dark-700"
               >
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                <div class="grid grid-cols-1 gap-3 lg:grid-cols-3">
                   <div>
                     <label
                       class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -3488,7 +3488,7 @@
                   </div>
                 </div>
 
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
                   <div>
                     <label
                       class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -3584,7 +3584,7 @@
                   </div>
                 </div>
 
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
                   <div>
                     <label
                       class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -3658,7 +3658,7 @@
                   </div>
                 </div>
 
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                <div class="grid grid-cols-1 gap-3 lg:grid-cols-3">
                   <div>
                     <label
                       class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -3711,7 +3711,7 @@
                   </div>
                 </div>
 
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                <div class="grid grid-cols-1 gap-3 lg:grid-cols-3">
                   <div
                     class="flex items-center justify-between rounded border border-gray-200 px-4 py-3 dark:border-dark-700"
                   >
@@ -3754,7 +3754,7 @@
                   </div>
                 </div>
 
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                <div class="grid grid-cols-1 gap-3 lg:grid-cols-3">
                   <div>
                     <label
                       class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -3810,11 +3810,11 @@
         <!-- /Tab: Security — Registration, Turnstile, LinuxDo, OIDC -->
 
         <!-- Tab: Users -->
-        <div v-show="activeTab === 'users'" class="space-y-6">
+        <div v-show="activeTab === 'users'" class="space-y-3">
           <!-- Default Settings -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.defaults.title") }}
@@ -3823,8 +3823,8 @@
                 {{ t("admin.settings.defaults.description") }}
               </p>
             </div>
-            <div class="space-y-6 p-6">
-              <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div class="space-y-3 p-4">
+              <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                 <div>
                   <label
                     class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -4087,7 +4087,7 @@
 
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.authSourceDefaults.title") }}
@@ -4096,7 +4096,7 @@
                 {{ t("admin.settings.authSourceDefaults.description") }}
               </p>
             </div>
-            <div class="space-y-6 p-6">
+            <div class="space-y-3 p-4">
               <div
                 class="flex items-center justify-between rounded border border-gray-200 px-4 py-3 dark:border-dark-700"
               >
@@ -4111,13 +4111,13 @@
                 <Toggle v-model="form.force_email_on_third_party_signup" />
               </div>
 
-              <div class="space-y-4">
+              <div class="space-y-3">
                 <div
                   v-for="authSource in authSourceDefaultsMeta"
                   :key="authSource.source"
                   class="rounded-xl border border-gray-200 p-4 dark:border-dark-700"
                 >
-                  <div class="flex items-center justify-between gap-4">
+                  <div class="flex items-center justify-between gap-3">
                     <div>
                       <div class="font-medium text-gray-900 dark:text-white">
                         {{ authSource.title }}
@@ -4137,13 +4137,13 @@
                   <div
                     v-if="authSourceDefaults[authSource.source].grant_on_signup"
                     :data-testid="`auth-source-${authSource.source}-panel`"
-                    class="mt-4 space-y-4 border-t border-gray-100 pt-4 dark:border-dark-700"
+                    class="mt-4 space-y-3 border-t border-gray-100 pt-4 dark:border-dark-700"
                   >
                     <p class="text-sm text-gray-500 dark:text-gray-400">
                       {{ t("admin.settings.authSourceDefaults.enabledHint") }}
                     </p>
 
-                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                       <div>
                         <label
                           class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -4426,11 +4426,11 @@
         <!-- /Tab: Users -->
 
         <!-- Tab: Gateway — Claude Code, Scheduling -->
-        <div v-show="activeTab === 'gateway'" class="space-y-6">
+        <div v-show="activeTab === 'gateway'" class="space-y-3">
           <!-- Claude Code Settings -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.claudeCode.title") }}
@@ -4439,7 +4439,7 @@
                 {{ t("admin.settings.claudeCode.description") }}
               </p>
             </div>
-            <div class="p-6">
+            <div class="p-4">
               <div>
                 <label
                   class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -4482,13 +4482,13 @@
           <!-- Codex Settings -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.gatewayForwarding.codexHardeningTitle") }}
               </h2>
             </div>
-            <div class="p-6 space-y-4">
+            <div class="p-4 space-y-3">
                 <div>
                   <h3 class="text-base font-semibold text-gray-900 dark:text-white">
                     {{ t("admin.settings.gatewayForwarding.codexClientRestrictionTitle") }}
@@ -4497,7 +4497,7 @@
                     {{ t("admin.settings.gatewayForwarding.codexHardeningDesc") }}
                   </p>
                 </div>
-                <div class="grid gap-4 sm:grid-cols-2">
+                <div class="grid gap-3 sm:grid-cols-2">
                   <div>
                     <label
                       class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -4730,7 +4730,7 @@
           <!-- Upstream Billing Probe Settings -->
           <div class="card" data-testid="upstream-billing-probe-settings">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.upstreamBillingProbe.title") }}
@@ -4739,7 +4739,7 @@
                 {{ t("admin.settings.upstreamBillingProbe.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <div
                 v-if="upstreamBillingProbeLoading"
                 class="flex items-center gap-2 text-gray-500"
@@ -4751,7 +4751,7 @@
               </div>
 
               <template v-else>
-                <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center justify-between gap-3">
                   <div>
                     <label class="font-medium text-gray-900 dark:text-white">
                       {{ t("admin.settings.upstreamBillingProbe.enabled") }}
@@ -4815,7 +4815,7 @@
 
           <!-- Ollama Cloud Usage Settings -->
           <div class="card" data-testid="ollama-cloud-usage-global-settings">
-            <div class="border-b border-gray-100 px-6 py-4 dark:border-dark-700">
+            <div class="border-b border-gray-100 px-4 py-3 dark:border-dark-700">
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.ollamaCloudUsage.title") }}
               </h2>
@@ -4823,13 +4823,13 @@
                 {{ t("admin.settings.ollamaCloudUsage.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <div v-if="ollamaCloudUsageLoading" class="flex items-center gap-2 text-gray-500">
                 <div class="h-4 w-4 animate-spin rounded-full border-b-2 border-primary-600"></div>
                 {{ t("common.loading") }}
               </div>
               <template v-else>
-                <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center justify-between gap-3">
                   <div>
                     <label class="font-medium text-gray-900 dark:text-white">
                       {{ t("admin.settings.ollamaCloudUsage.enabled") }}
@@ -4844,7 +4844,7 @@
                     data-testid="ollama-cloud-usage-global-enabled"
                   />
                 </div>
-                <div v-if="ollamaCloudUsageForm.enabled" class="space-y-4 border-t border-gray-100 pt-4 dark:border-dark-700">
+                <div v-if="ollamaCloudUsageForm.enabled" class="space-y-3 border-t border-gray-100 pt-4 dark:border-dark-700">
                   <div>
                     <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300" for="ollama-cloud-usage-debounce">
                       {{ t("admin.settings.ollamaCloudUsage.debounceMinutes") }}
@@ -4899,7 +4899,7 @@
 
           <!-- OpenCode Go Usage Settings -->
           <div class="card" data-testid="opencode-go-usage-global-settings">
-            <div class="border-b border-gray-100 px-6 py-4 dark:border-dark-700">
+            <div class="border-b border-gray-100 px-4 py-3 dark:border-dark-700">
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.opencodeGoUsage.title") }}
               </h2>
@@ -4907,13 +4907,13 @@
                 {{ t("admin.settings.opencodeGoUsage.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <div v-if="opencodeGoUsageLoading" class="flex items-center gap-2 text-gray-500">
                 <div class="h-4 w-4 animate-spin rounded-full border-b-2 border-primary-600"></div>
                 {{ t("common.loading") }}
               </div>
               <template v-else>
-                <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center justify-between gap-3">
                   <div>
                     <label class="font-medium text-gray-900 dark:text-white">
                       {{ t("admin.settings.opencodeGoUsage.enabled") }}
@@ -4928,7 +4928,7 @@
                     data-testid="opencode-go-usage-global-enabled"
                   />
                 </div>
-                <div v-if="opencodeGoUsageForm.enabled" class="space-y-4 border-t border-gray-100 pt-4 dark:border-dark-700">
+                <div v-if="opencodeGoUsageForm.enabled" class="space-y-3 border-t border-gray-100 pt-4 dark:border-dark-700">
                   <div>
                     <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300" for="opencode-go-usage-debounce">
                       {{ t("admin.settings.opencodeGoUsage.debounceMinutes") }}
@@ -4984,7 +4984,7 @@
           <!-- Gateway Scheduling Settings -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.scheduling.title") }}
@@ -4993,7 +4993,7 @@
                 {{ t("admin.settings.scheduling.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <div class="flex items-center justify-between">
                 <div>
                   <label
@@ -5039,7 +5039,7 @@
                     }}
                   </p>
                 </div>
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                   <div
                     v-for="platform in schedulingThresholdPlatforms"
                     :key="platform"
@@ -5104,7 +5104,7 @@
 
               <div
                 v-if="!form.openai_advanced_scheduler_enabled && form.openai_low_upstream_rate_priority_enabled"
-                class="flex flex-col items-stretch gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6 dark:border-dark-700"
+                class="flex flex-col items-stretch gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:items-start sm:justify-between dark:border-dark-700"
               >
                 <div class="min-w-0">
                   <label
@@ -5192,7 +5192,7 @@
 
               <div
                 v-if="form.openai_advanced_scheduler_enabled"
-                class="flex flex-col items-stretch gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6 dark:border-dark-700"
+                class="flex flex-col items-stretch gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:items-start sm:justify-between dark:border-dark-700"
               >
                 <div class="min-w-0">
                   <label
@@ -5238,7 +5238,7 @@
                   </p>
                 </div>
 
-                <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-5">
+                <div class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-5">
                   <label
                     v-for="field in openAIAdvancedSchedulerWeightFields"
                     :key="field.key"
@@ -5263,7 +5263,7 @@
           <!-- Gateway Forwarding Behavior -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.gatewayForwarding.title") }}
@@ -5272,8 +5272,8 @@
                 {{ t("admin.settings.gatewayForwarding.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
-              <div class="grid gap-5 border-b border-gray-100 pb-5 dark:border-dark-700 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+            <div class="space-y-3 p-4">
+              <div class="grid gap-3 border-b border-gray-100 pb-5 dark:border-dark-700 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
                 <div>
                   <label
                     for="grok-default-text-model"
@@ -5299,7 +5299,7 @@
                     {{ t("admin.settings.gatewayForwarding.grokDefaultTextModelHint") }}
                   </p>
                 </div>
-                <div class="flex items-center justify-between gap-5 md:min-w-72">
+                <div class="flex items-center justify-between gap-3 md:min-w-72">
                   <div>
                     <label class="text-sm font-medium text-gray-700 dark:text-gray-300">
                       {{ t("admin.settings.gatewayForwarding.grokCrossClientMap") }}
@@ -5600,7 +5600,7 @@
                       <div
                         class="mt-3 grid gap-3 md:grid-cols-[minmax(0,1fr)_160px]"
                       >
-                        <div class="flex items-center justify-between gap-4">
+                        <div class="flex items-center justify-between gap-3">
                           <div>
                             <label
                               class="text-xs font-medium text-gray-600 dark:text-gray-300"
@@ -5907,7 +5907,7 @@
           <!-- Web Search Emulation -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.webSearchEmulation.title") }}
@@ -5916,7 +5916,7 @@
                 {{ t("admin.settings.webSearchEmulation.description") }}
               </p>
             </div>
-            <div class="space-y-5 p-6">
+            <div class="space-y-3 p-4">
               <!-- Global Toggle -->
               <div class="flex items-center justify-between">
                 <div>
@@ -5933,7 +5933,7 @@
               </div>
 
               <!-- Providers -->
-              <div v-if="webSearchConfig.enabled" class="space-y-4">
+              <div v-if="webSearchConfig.enabled" class="space-y-3">
                 <div class="flex items-center justify-between">
                   <label
                     class="text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -6266,7 +6266,7 @@
             @click.self="wsTestDialogOpen = false"
           >
             <div
-              class="mx-4 w-full max-w-lg rounded-xl bg-white p-6 shadow-xl dark:bg-dark-800"
+              class="mx-4 w-full max-w-lg rounded-xl bg-white p-4 shadow-xl dark:bg-dark-800"
             >
               <h3
                 class="mb-4 text-lg font-semibold text-gray-900 dark:text-white"
@@ -6344,7 +6344,7 @@
 
         <!-- Usage Records Settings -->
         <div class="card">
-          <div class="border-b border-gray-100 px-6 py-4 dark:border-dark-700">
+          <div class="border-b border-gray-100 px-4 py-3 dark:border-dark-700">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
               {{ t('admin.settings.usageRecords.title') }}
             </h2>
@@ -6352,7 +6352,7 @@
               {{ t('admin.settings.usageRecords.description') }}
             </p>
           </div>
-          <div class="space-y-4 p-6">
+          <div class="space-y-3 p-4">
             <!-- User error requests visibility -->
             <div class="flex items-center justify-between">
               <div>
@@ -6374,11 +6374,11 @@
         <!-- /Tab: Gateway — Claude Code, Scheduling -->
 
         <!-- Tab: General -->
-        <div v-show="activeTab === 'general'" class="space-y-6">
+        <div v-show="activeTab === 'general'" class="space-y-3">
           <!-- Site Settings -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.site.title") }}
@@ -6387,7 +6387,7 @@
                 {{ t("admin.settings.site.description") }}
               </p>
             </div>
-            <div class="space-y-6 p-6">
+            <div class="space-y-3 p-4">
               <!-- Backend Mode -->
               <div
                 class="flex items-center justify-between rounded-lg border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-900/20"
@@ -6403,7 +6403,7 @@
 	                <Toggle v-model="form.backend_mode_enabled" />
 	              </div>
 
-	              <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+	              <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                 <div>
                   <label
                     class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -6466,7 +6466,7 @@
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                   {{ t("admin.settings.site.tablePreferencesDescription") }}
                 </p>
-                <div class="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
+                <div class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
                   <div>
                     <label
                       class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -6745,7 +6745,7 @@
           <!-- Custom Menu Items -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.customMenu.title") }}
@@ -6754,7 +6754,7 @@
                 {{ t("admin.settings.customMenu.description") }}
               </p>
             </div>
-            <div class="space-y-4 p-6">
+            <div class="space-y-3 p-4">
               <!-- Existing menu items -->
               <div
                 v-for="(item, index) in form.custom_menu_items"
@@ -6947,10 +6947,10 @@
 	        <!-- /Tab: General -->
 
 	        <!-- Tab: Login Agreement -->
-	        <div v-show="activeTab === 'agreement'" class="space-y-6">
+	        <div v-show="activeTab === 'agreement'" class="space-y-3">
 	          <div class="card">
-	            <div class="border-b border-gray-100 px-6 py-4 dark:border-dark-700">
-	              <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+	            <div class="border-b border-gray-100 px-4 py-3 dark:border-dark-700">
+	              <div class="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
 	                <div>
 	                  <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
 	                    {{ localText("登录条款确认", "Login agreement") }}
@@ -6973,8 +6973,8 @@
 	              </div>
 	            </div>
 
-	            <div class="space-y-6 p-6">
-	              <div class="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_220px]">
+	            <div class="space-y-3 p-4">
+	              <div class="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_220px]">
 	                <div>
 	                  <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
 	                    {{ localText("展示形式", "Display mode") }}
@@ -7149,10 +7149,10 @@
         <!-- /Tab: Login Agreement -->
 
 	        <!-- Tab: Features (功能开关) -->
-        <div v-show="activeTab === 'features'" class="space-y-6">
+        <div v-show="activeTab === 'features'" class="space-y-3">
 
         <div class="card">
-          <div class="border-b border-gray-100 px-6 py-4 dark:border-dark-700">
+          <div class="border-b border-gray-100 px-4 py-3 dark:border-dark-700">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
               {{ t('admin.settings.features.channelMonitor.title') }}
             </h2>
@@ -7169,7 +7169,7 @@
               </router-link>
             </p>
           </div>
-          <div class="space-y-5 p-6">
+          <div class="space-y-3 p-4">
             <div class="flex items-center justify-between">
               <div>
                 <label class="text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -7182,7 +7182,7 @@
               <Toggle v-model="form.channel_monitor_enabled" />
             </div>
 
-            <div v-if="form.channel_monitor_enabled" class="space-y-5">
+            <div v-if="form.channel_monitor_enabled" class="space-y-3">
               <div>
                 <label class="input-label">
                   {{ t('admin.settings.features.channelMonitor.mode') }}
@@ -7242,8 +7242,8 @@
                 </p>
               </div>
 
-              <div v-if="form.channel_monitor_mode === 'v2'" class="space-y-4">
-                <div class="flex items-start justify-between gap-4">
+              <div v-if="form.channel_monitor_mode === 'v2'" class="space-y-3">
+                <div class="flex items-start justify-between gap-3">
                   <div class="min-w-0">
                     <p class="text-sm font-medium text-gray-900 dark:text-white">
                       {{ t('admin.settings.features.channelMonitor.hideThroughput') }}
@@ -7254,7 +7254,7 @@
                   </div>
                   <Toggle v-model="form.channel_monitor_hide_throughput" />
                 </div>
-                <div class="flex items-start justify-between gap-4">
+                <div class="flex items-start justify-between gap-3">
                   <div class="min-w-0">
                     <p class="text-sm font-medium text-gray-900 dark:text-white">
                       {{ t('admin.settings.features.channelMonitor.hideUserRanking') }}
@@ -7267,7 +7267,7 @@
                 </div>
               </div>
 
-              <div v-if="form.channel_monitor_mode === 'v1'" class="flex items-start justify-between gap-4">
+              <div v-if="form.channel_monitor_mode === 'v1'" class="flex items-start justify-between gap-3">
                 <div class="min-w-0">
                   <p class="text-sm font-medium text-gray-900 dark:text-white">
                     {{ t('admin.settings.features.channelMonitor.showQuota') }}
@@ -7283,7 +7283,7 @@
         </div>
 
         <div class="card">
-          <div class="border-b border-gray-100 px-6 py-4 dark:border-dark-700">
+          <div class="border-b border-gray-100 px-4 py-3 dark:border-dark-700">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
               {{ t('admin.settings.features.availableChannels.title') }}
             </h2>
@@ -7300,7 +7300,7 @@
               </router-link>
             </p>
           </div>
-          <div class="space-y-5 p-6">
+          <div class="space-y-3 p-4">
             <div class="flex items-center justify-between">
               <div>
                 <label class="text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -7316,7 +7316,7 @@
         </div>
 
         <div class="card">
-          <div class="border-b border-gray-100 px-6 py-4 dark:border-dark-700">
+          <div class="border-b border-gray-100 px-4 py-3 dark:border-dark-700">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
               {{ t('admin.settings.features.modelPlaza.title') }}
             </h2>
@@ -7324,7 +7324,7 @@
               {{ t('admin.settings.features.modelPlaza.description') }}
             </p>
           </div>
-          <div class="space-y-5 p-6">
+          <div class="space-y-3 p-4">
             <div class="flex items-center justify-between">
               <div>
                 <label class="text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -7366,7 +7366,7 @@
         </div>
 
         <div class="card">
-          <div class="border-b border-gray-100 px-6 py-4 dark:border-dark-700">
+          <div class="border-b border-gray-100 px-4 py-3 dark:border-dark-700">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
               {{ t('admin.settings.features.siteBillingMode.title') }}
             </h2>
@@ -7374,7 +7374,7 @@
               {{ t('admin.settings.features.siteBillingMode.description') }}
             </p>
           </div>
-          <div class="space-y-5 p-6">
+          <div class="space-y-3 p-4">
             <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div class="min-w-0">
                 <label class="text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -7396,7 +7396,7 @@
         </div>
 
         <div class="card">
-          <div class="border-b border-gray-100 px-6 py-4 dark:border-dark-700">
+          <div class="border-b border-gray-100 px-4 py-3 dark:border-dark-700">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
               {{ t('admin.settings.features.pluginManagement.title') }}
             </h2>
@@ -7404,8 +7404,8 @@
               {{ t('admin.settings.features.pluginManagement.description') }}
             </p>
           </div>
-          <div class="space-y-5 p-6">
-            <div class="flex items-center justify-between gap-4">
+          <div class="space-y-3 p-4">
+            <div class="flex items-center justify-between gap-3">
               <div>
                 <label class="text-sm font-medium text-gray-700 dark:text-gray-300">
                   {{ t('admin.settings.features.pluginManagement.enabled') }}
@@ -7420,7 +7420,7 @@
         </div>
 
         <div class="card">
-          <div class="border-b border-gray-100 px-6 py-4 dark:border-dark-700">
+          <div class="border-b border-gray-100 px-4 py-3 dark:border-dark-700">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
               {{ t('admin.settings.features.riskControl.title') }}
             </h2>
@@ -7437,7 +7437,7 @@
               </router-link>
             </p>
           </div>
-          <div class="space-y-5 p-6">
+          <div class="space-y-3 p-4">
             <div class="flex items-center justify-between">
               <div>
                 <label class="text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -7491,7 +7491,7 @@
 
         <!-- Affiliate (邀请返利) feature card -->
         <div class="card">
-          <div class="border-b border-gray-100 px-6 py-4 dark:border-dark-700">
+          <div class="border-b border-gray-100 px-4 py-3 dark:border-dark-700">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
               {{ t('admin.settings.features.affiliate.title') }}
             </h2>
@@ -7499,7 +7499,7 @@
               {{ t('admin.settings.features.affiliate.description') }}
             </p>
           </div>
-          <div class="space-y-5 p-6">
+          <div class="space-y-3 p-4">
             <div class="flex items-center justify-between">
               <div>
                 <label class="text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -7512,7 +7512,7 @@
               <Toggle v-model="form.affiliate_enabled" />
             </div>
 
-            <div v-if="form.affiliate_enabled" class="space-y-6">
+            <div v-if="form.affiliate_enabled" class="space-y-3">
               <div class="flex items-center justify-between">
                 <div>
                   <label class="text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -7654,12 +7654,12 @@
                     </thead>
                     <tbody class="divide-y divide-gray-200 bg-white dark:divide-dark-700 dark:bg-dark-900">
                       <tr v-if="affiliateState.loading">
-                        <td colspan="6" class="px-3 py-6 text-center text-sm text-gray-500">
+                        <td colspan="6" class="px-3 py-3 text-center text-sm text-gray-500">
                           {{ t('common.loading') }}
                         </td>
                       </tr>
                       <tr v-else-if="affiliateState.entries.length === 0">
-                        <td colspan="6" class="px-3 py-6 text-center text-sm text-gray-500">
+                        <td colspan="6" class="px-3 py-3 text-center text-sm text-gray-500">
                           {{ t('admin.settings.features.affiliate.customUsers.empty') }}
                         </td>
                       </tr>
@@ -7738,11 +7738,11 @@
           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
           @click.self="closeAffiliateModal"
         >
-          <div class="w-full max-w-md rounded-lg bg-white p-6 shadow-xl dark:bg-dark-900">
+          <div class="w-full max-w-md rounded-lg bg-white p-4 shadow-xl dark:bg-dark-900">
             <h3 class="mb-4 text-lg font-semibold">
               {{ affiliateModal.mode === 'add' ? t('admin.settings.features.affiliate.modal.addTitle') : t('admin.settings.features.affiliate.modal.editTitle') }}
             </h3>
-            <div class="space-y-4">
+            <div class="space-y-3">
               <div v-if="affiliateModal.mode === 'add'">
                 <label class="input-label">{{ t('admin.settings.features.affiliate.modal.userLabel') }}</label>
                 <!-- Chip showing the picked user; clicking it re-opens the search -->
@@ -7832,7 +7832,7 @@
               </div>
             </div>
 
-            <div class="mt-6 flex items-center justify-between gap-3">
+            <div class="mt-3 flex items-center justify-between gap-3">
               <p
                 v-if="!affiliateModalCanSubmit"
                 class="text-xs text-gray-500 dark:text-gray-400"
@@ -7863,7 +7863,7 @@
           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
           @click.self="affiliateBatchModal.open = false"
         >
-          <div class="w-full max-w-md rounded-lg bg-white p-6 shadow-xl dark:bg-dark-900">
+          <div class="w-full max-w-md rounded-lg bg-white p-4 shadow-xl dark:bg-dark-900">
             <h3 class="mb-4 text-lg font-semibold">
               {{ t('admin.settings.features.affiliate.batchModal.title', { count: affiliateState.selected.length }) }}
             </h3>
@@ -7885,7 +7885,7 @@
             <p class="mt-2 text-xs text-gray-400">
               {{ t('admin.settings.features.affiliate.batchModal.clearHint') }}
             </p>
-            <div class="mt-6 flex justify-end gap-2">
+            <div class="mt-3 flex justify-end gap-2">
               <button type="button" class="btn btn-secondary" @click="affiliateBatchModal.open = false">
                 {{ t('common.cancel') }}
               </button>
@@ -7905,11 +7905,11 @@
 
         <!-- Tab: Email -->
         <!-- Tab: Payment -->
-        <div v-show="activeTab === 'payment'" class="space-y-6">
+        <div v-show="activeTab === 'payment'" class="space-y-3">
           <!-- Payment System Settings -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.payment.title") }}
@@ -7939,7 +7939,7 @@
                 </a>
               </p>
             </div>
-            <div class="space-y-4 p-6">
+            <div class="space-y-3 p-4">
               <!-- Enable toggle -->
               <div class="flex items-center justify-between">
                 <div>
@@ -8181,7 +8181,7 @@
                   </div>
                 </div>
                 <!-- Row 3: Pending orders + load balance + cancel rate limit (all in one row) -->
-                <div class="flex flex-wrap items-end gap-4">
+                <div class="flex flex-wrap items-end gap-3">
                   <div class="w-28">
                     <label class="input-label">{{
                       t("admin.settings.payment.maxPendingOrders")
@@ -8203,11 +8203,11 @@
                       class="w-40"
                     />
                   </div>
-                  <div>
+                  <div class="min-w-0 max-w-full">
                     <label class="input-label">{{
                       t("admin.settings.payment.cancelRateLimit")
                     }}</label>
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
                         :class="[
@@ -8464,10 +8464,10 @@
           />
         </div>
 
-        <div v-show="activeTab === 'email'" class="space-y-6">
+        <div v-show="activeTab === 'email'" class="space-y-3">
           <!-- Email disabled hint - show when email_verify_enabled is off -->
           <div v-if="!form.email_verify_enabled" class="card">
-            <div class="p-6">
+            <div class="p-4">
               <div class="flex items-start gap-3">
                 <Icon
                   name="mail"
@@ -8489,7 +8489,7 @@
           <!-- SMTP Settings - Only show when email verification is enabled -->
           <div v-if="form.email_verify_enabled" class="card">
             <div
-              class="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="flex items-center justify-between border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <div>
                 <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
@@ -8532,8 +8532,8 @@
                 }}
               </button>
             </div>
-            <div class="space-y-6 p-6">
-              <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div class="space-y-3 p-4">
+              <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                 <div>
                   <label
                     class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -8652,7 +8652,7 @@
           <!-- Send Test Email - Only show when email verification is enabled -->
           <div v-if="form.email_verify_enabled" class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {{ t("admin.settings.testEmail.title") }}
@@ -8661,8 +8661,8 @@
                 {{ t("admin.settings.testEmail.description") }}
               </p>
             </div>
-            <div class="p-6">
-              <div class="flex items-end gap-4">
+            <div class="p-4">
+              <div class="flex items-end gap-3">
                 <div class="flex-1">
                   <label
                     class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -8719,7 +8719,7 @@
           <!-- 订阅到期提醒 -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h3 class="text-base font-medium text-gray-900 dark:text-white">
                 {{ t("admin.settings.subscriptionExpiryNotify.title") }}
@@ -8728,8 +8728,8 @@
                 {{ t("admin.settings.subscriptionExpiryNotify.description") }}
               </p>
             </div>
-            <div class="px-6 py-6">
-              <div class="flex items-center justify-between gap-4">
+            <div class="px-4 py-3">
+              <div class="flex items-center justify-between gap-3">
                 <div>
                   <label
                     class="mb-0 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -8750,7 +8750,7 @@
           <!-- Balance Low Notification -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h3 class="text-base font-medium text-gray-900 dark:text-white">
                 {{ t("admin.settings.balanceNotify.title") }}
@@ -8759,7 +8759,7 @@
                 {{ t("admin.settings.balanceNotify.description") }}
               </p>
             </div>
-            <div class="px-6 py-6 space-y-4">
+            <div class="px-4 py-3 space-y-3">
               <div class="flex items-center justify-between">
                 <label
                   class="mb-0 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -8810,7 +8810,7 @@
           <!-- Account Quota Notification -->
           <div class="card">
             <div
-              class="border-b border-gray-100 px-6 py-4 dark:border-dark-700"
+              class="border-b border-gray-100 px-4 py-3 dark:border-dark-700"
             >
               <h3 class="text-base font-medium text-gray-900 dark:text-white">
                 {{ t("admin.settings.quotaNotify.title") }}
@@ -8819,7 +8819,7 @@
                 {{ t("admin.settings.quotaNotify.description") }}
               </p>
             </div>
-            <div class="px-6 py-6 space-y-4">
+            <div class="px-4 py-3 space-y-3">
               <div class="flex items-center justify-between">
                 <label
                   class="mb-0 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -13417,7 +13417,7 @@ watch(
 /* ============ 系统设置 Tab 导航 ============ */
 .settings-tabs-shell {
   @apply sticky z-20 -mx-1 rounded-2xl border border-white/80 bg-white/90 p-1.5 backdrop-blur-xl;
-  top: 4.75rem;
+  top: 3.75rem;
   box-shadow:
     0 12px 28px rgb(15 23 42 / 0.07),
     0 1px 0 rgb(255 255 255 / 0.9) inset;
@@ -13438,7 +13438,7 @@ watch(
 }
 
 .settings-tab {
-  @apply relative isolate flex h-10 min-w-[6.75rem] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-transparent px-3 text-sm font-medium text-gray-600 outline-none transition-colors duration-200 ease-out dark:text-gray-300;
+  @apply relative isolate flex h-9 min-w-[6.75rem] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-transparent px-3 text-sm font-medium text-gray-600 outline-none transition-colors duration-200 ease-out dark:text-gray-300;
 }
 
 @media (min-width: 768px) {
@@ -13489,7 +13489,7 @@ watch(
   height: 2px;
   border-radius: 9999px;
   content: "";
-  background: linear-gradient(90deg, #14b8a6, #0ea5e9);
+  background: linear-gradient(90deg, rgb(var(--console-brand-600)), rgb(var(--console-brand-400)));
 }
 
 .settings-tab-icon {

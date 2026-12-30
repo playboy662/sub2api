@@ -1,5 +1,5 @@
 <template>
-  <div ref="rootRef" v-if="showUsageWindows" :aria-busy="loading || activeQueryLoading">
+  <div ref="rootRef" v-if="showUsageWindows" class="account-usage-cell" :aria-busy="loading || activeQueryLoading">
     <!-- Anthropic OAuth and Setup Token accounts: fetch real usage data -->
     <template
       v-if="
@@ -1933,3 +1933,23 @@ onUnmounted(() => {
   desktopViewportMediaQuery = null
 })
 </script>
+
+<style scoped>
+.account-usage-cell {
+  min-width: 13rem;
+  max-width: 21rem;
+  line-height: 1.15;
+}
+
+.account-usage-cell :deep(.space-y-1) {
+  row-gap: 0.2rem;
+}
+
+.account-usage-cell :deep(.space-y-1\.5) {
+  row-gap: 0.25rem;
+}
+
+.account-usage-cell :deep(.mb-1) {
+  margin-bottom: 0.2rem;
+}
+</style>

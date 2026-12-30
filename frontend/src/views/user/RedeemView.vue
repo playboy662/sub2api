@@ -1,11 +1,11 @@
 <template>
   <AppLayout>
-    <div class="mx-auto max-w-2xl space-y-6">
+    <div class="mx-auto max-w-2xl space-y-3">
       <!-- Current Balance Card -->
       <div class="card overflow-hidden">
-        <div class="bg-gradient-to-br from-primary-500 to-primary-600 px-6 py-8 text-center">
+        <div class="bg-gradient-to-br from-primary-500 to-primary-600 px-4 py-4 text-center">
           <div
-            class="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm"
+            class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm"
           >
             <Icon name="creditCard" size="xl" class="text-white" />
           </div>
@@ -21,8 +21,8 @@
 
       <!-- Redeem Form -->
       <div class="card">
-        <div class="p-6">
-          <form @submit.prevent="handleRedeem" class="space-y-5">
+        <div class="p-4">
+          <form @submit.prevent="handleRedeem" class="space-y-3">
             <div>
               <label for="code" class="input-label">
                 {{ t('redeem.redeemCodeLabel') }}
@@ -84,8 +84,8 @@
           v-if="redeemResult"
           class="card border-emerald-200 bg-emerald-50 dark:border-emerald-800/50 dark:bg-emerald-900/20"
         >
-          <div class="p-6">
-            <div class="flex items-start gap-4">
+          <div class="p-4">
+            <div class="flex items-start gap-3">
               <div
                 class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-900/30"
               >
@@ -138,8 +138,8 @@
           v-if="errorMessage"
           class="card border-red-200 bg-red-50 dark:border-red-800/50 dark:bg-red-900/20"
         >
-          <div class="p-6">
-            <div class="flex items-start gap-4">
+          <div class="p-4">
+            <div class="flex items-start gap-3">
               <div
                 class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-red-100 dark:bg-red-900/30"
               >
@@ -166,8 +166,8 @@
       <div
         class="card border-primary-200 bg-primary-50 dark:border-primary-800/50 dark:bg-primary-900/20"
       >
-        <div class="p-6">
-          <div class="flex items-start gap-4">
+        <div class="p-4">
+          <div class="flex items-start gap-3">
             <div
               class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-primary-100 dark:bg-primary-900/30"
             >
@@ -200,12 +200,12 @@
 
       <!-- Recent Activity -->
       <div class="card">
-        <div class="border-b border-gray-100 px-6 py-4 dark:border-dark-700">
+        <div class="border-b border-gray-100 px-4 py-4 dark:border-dark-700">
           <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
             {{ t('redeem.recentActivity') }}
           </h2>
         </div>
-        <div class="p-6">
+        <div class="p-4">
           <!-- Loading State -->
           <div v-if="loadingHistory" class="flex items-center justify-center py-8">
             <svg class="h-6 w-6 animate-spin text-primary-500" fill="none" viewBox="0 0 24 24">
@@ -232,7 +232,7 @@
               :key="item.id"
               class="flex items-center justify-between rounded-xl bg-gray-50 p-4 dark:bg-dark-800"
             >
-              <div class="flex items-center gap-4">
+              <div class="flex items-center gap-3">
                 <div
                   :class="[
                     'flex h-10 w-10 items-center justify-center rounded-xl',
@@ -327,7 +327,7 @@
           <!-- Empty State -->
           <div v-else class="empty-state py-8">
             <div
-              class="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gray-100 dark:bg-dark-800"
+              class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-100 dark:bg-dark-800"
             >
               <Icon name="clock" size="xl" class="text-gray-400 dark:text-dark-500" />
             </div>

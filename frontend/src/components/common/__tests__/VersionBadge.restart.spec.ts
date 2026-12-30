@@ -37,6 +37,17 @@ describe('VersionBadge restart', () => {
     vi.unstubAllEnvs()
   })
 
+  it('opens version details from a labeled icon without showing the version in the trigger', async () => {
+    const { default: VersionBadge } = await import('../VersionBadge.vue')
+    const wrapper = mount(VersionBadge)
+    const trigger = wrapper.get('button[aria-label="version.viewUpdate"]')
+    expect(wrapper.text()).not.toContain('0.2.30')
+    expect(trigger.attributes('aria-expanded')).toBe('false')
+    await trigger.trigger('click')
+    expect(trigger.attributes('aria-expanded')).toBe('true')
+    expect(wrapper.text()).toContain('0.2.30')
+  })
+
   async function restart(bootId?: string) {
     restartService.mockResolvedValue({ boot_id: bootId })
     const { default: VersionBadge } = await import('../VersionBadge.vue')

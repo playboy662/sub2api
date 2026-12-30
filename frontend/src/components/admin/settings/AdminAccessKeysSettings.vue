@@ -1,5 +1,5 @@
 <template>
-  <section class="card space-y-4 p-6" :aria-label="t('adminAccessKeys.title')">
+  <section class="card space-y-3 p-3" :aria-label="t('adminAccessKeys.title')">
     <h2 class="text-lg font-semibold">{{ t('adminAccessKeys.title') }}</h2>
     <p class="text-sm text-gray-500">{{ t('adminAccessKeys.authorizationHint') }}</p>
     <p class="rounded-lg bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-900/20 dark:text-amber-200">{{ t('adminAccessKeys.sharedAccountWarning') }}</p>

@@ -16,6 +16,14 @@ const router = useRouter()
 const route = useRoute()
 const appStore = useAppStore()
 const authStore = useAuthStore()
+// Root scope includes dialogs, menus and notifications teleported to body.
+watch(
+  () => route.meta.requiresAuth === true ||
+    (route.name === 'ModelPlaza' && route.query.embedded === '1' && authStore.isAuthenticated),
+  enabled => document.documentElement.classList.toggle('console-theme', enabled),
+  { immediate: true }
+)
+
 const subscriptionStore = useSubscriptionStore()
 const announcementStore = useAnnouncementStore()
 const adminComplianceStore = useAdminComplianceStore()
@@ -131,6 +139,7 @@ router.afterEach(() => {
 })
 
 onBeforeUnmount(() => {
+  document.documentElement.classList.remove('console-theme')
   document.removeEventListener('visibilitychange', onVisibilityChange)
   window.removeEventListener('admin-compliance-required', onAdminComplianceRequired)
 })
