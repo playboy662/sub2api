@@ -1,12 +1,12 @@
 <template>
-  <AuthLayout>
-    <div class="space-y-6">
+  <LoginLayout>
+    <div class="register-content">
       <!-- Title -->
       <div class="text-center">
-        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+        <h2 class="register-title">
           {{ t('auth.createAccount') }}
         </h2>
-        <p class="mt-2 text-sm text-gray-500 dark:text-dark-400">
+        <p class="register-subtitle">
           {{ t('auth.signUpToStart', { siteName }) }}
         </p>
       </div>
@@ -27,7 +27,7 @@
       </div>
 
       <!-- Registration Form -->
-      <form v-else @submit.prevent="handleRegister" class="space-y-5">
+      <form v-else @submit.prevent="handleRegister" class="register-form">
         <!-- Email Input -->
         <div>
           <label for="email" class="input-label">
@@ -270,11 +270,12 @@
         <button
           type="submit"
           :disabled="registrationActionDisabled || (turnstileEnabled && !turnstileToken)"
-          class="btn btn-primary w-full"
+          :style="(registrationActionDisabled || (turnstileEnabled && !turnstileToken)) ? { backgroundColor: '#5875a8', color: '#e7efff' } : undefined"
+          class="btn register-submit w-full"
         >
           <svg
             v-if="isLoading"
-            class="-ml-1 mr-2 h-4 w-4 animate-spin text-white"
+            class="-ml-1 mr-2 h-4 w-4 animate-spin"
             fill="none"
             viewBox="0 0 24 24"
           >
@@ -305,12 +306,12 @@
       </form>
 
       <div v-if="showOAuthLogin" class="space-y-3 pt-1">
-        <div class="flex items-center gap-3">
-          <div class="h-px flex-1 bg-gray-200 dark:bg-dark-700"></div>
-          <span class="text-xs text-gray-500 dark:text-dark-400">
+        <div class="flex items-center gap-3 register-divider">
+          <div class="h-px flex-1"></div>
+          <span class="text-xs">
             {{ t('auth.oauthOrContinue') }}
           </span>
-          <div class="h-px flex-1 bg-gray-200 dark:bg-dark-700"></div>
+          <div class="h-px flex-1"></div>
         </div>
 
         <EmailOAuthButtons
@@ -351,24 +352,24 @@
 
     <!-- Footer -->
     <template #footer>
-      <p class="text-gray-500 dark:text-dark-400">
+      <p class="register-footer">
         {{ t('auth.alreadyHaveAccount') }}
         <router-link
           to="/login"
-          class="font-medium text-primary-600 transition-colors hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300"
+          class="font-medium text-[#9acaff] transition-colors hover:text-sky-100"
         >
           {{ t('auth.signIn') }}
         </router-link>
       </p>
     </template>
-  </AuthLayout>
+  </LoginLayout>
 </template>
 
 <script setup lang="ts">
 import { computed, ref, reactive, onMounted, onUnmounted, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { AuthLayout } from '@/components/layout'
+import LoginLayout from '@/views/auth/LoginLayout.vue'
 import LinuxDoOAuthSection from '@/components/auth/LinuxDoOAuthSection.vue'
 import OidcOAuthSection from '@/components/auth/OidcOAuthSection.vue'
 import WechatOAuthSection from '@/components/auth/WechatOAuthSection.vue'
@@ -1130,5 +1131,45 @@ function buildRegistrationErrorMessage(error: unknown, fallback: string): string
 .fade-leave-to {
   opacity: 0;
   transform: translateY(-8px);
+}
+
+.register-content { color: #f6faff; }
+.register-title { color: #f6faff; font-size: 26px; line-height: 1.2; font-weight: 650; letter-spacing: -.02em; }
+.register-subtitle { margin-top: 8px; color: #b8c9e6; font-size: 14px; line-height: 20px; }
+.register-form { display: flex; flex-direction: column; gap: 18px; margin-top: 26px; }
+.register-form .input-label { color: #c5d5ee; margin-bottom: 8px; }
+.register-form .input,
+.register-form input { border-color: #6885b355; background: #071329cc; color: #f6faff; }
+.register-form .input::placeholder,
+.register-form input::placeholder { color: #89a2c5; }
+.register-form .input:focus,
+.register-form input:focus { border-color: #76aef5; box-shadow: 0 0 0 3px #76aef52b; }
+.register-form .input-hint { color: #9fb3d1; }
+.register-divider { margin-top: 2px; color: #aebfda; }
+.register-divider > div { background: #bfceeb35; }
+.register-footer { color: #c2cee1; }
+.register-submit {
+  margin-top: 6px;
+  min-height: 50px;
+  border: none;
+  border-radius: 12px;
+  background: #2462e8;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  box-shadow: none;
+  transition: filter .2s ease, background-color .2s ease, color .2s ease;
+}
+.register-submit:hover:not(:disabled) { filter: brightness(1.1); }
+.register-submit:focus-visible { outline: 2px solid #7acfff; outline-offset: 2px; }
+.register-submit:disabled {
+  background: #5875a8 !important;
+  color: #e7efff !important;
+  opacity: 1;
+  cursor: not-allowed;
+}
+@media (max-width: 767px) {
+  .register-title { font-size: 24px; }
+  .register-form { gap: 16px; margin-top: 22px; }
 }
 </style>
