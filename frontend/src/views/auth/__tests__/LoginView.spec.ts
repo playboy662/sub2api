@@ -44,6 +44,7 @@ vi.mock('vue-i18n', () => ({
     }
   }),
   useI18n: () => ({
+    locale: 'zh',
     t: (key: string) => key
   })
 }))
@@ -55,6 +56,9 @@ vi.mock('@/stores', () => ({
     login2FA: vi.fn()
   }),
   useAppStore: () => ({
+    siteName: 'Test Gateway',
+    siteLogo: '/test-brand.svg',
+    cachedPublicSettings: { site_subtitle: 'Configured subtitle' },
     showError: vi.fn(),
     showSuccess: vi.fn(),
     showWarning: vi.fn()
@@ -73,7 +77,6 @@ function mountLogin() {
   return mount(LoginView, {
     global: {
       stubs: {
-        AuthLayout: { template: '<div><slot /><slot name="footer" /></div>' },
         DingTalkOAuthSection: true,
         EmailOAuthButtons: true,
         Icon: true,
@@ -90,18 +93,47 @@ function mountLogin() {
   })
 }
 
-describe('LoginView registration entry', () => {
+describe('LoginView', () => {
   beforeEach(() => {
     getPublicSettingsMock.mockReset()
     pushMock.mockReset()
     getPublicSettingsMock.mockResolvedValue(publicSettings)
   })
 
+  it('uses the configured branding and preserves password controls', async () => {
+    getPublicSettingsMock.mockResolvedValueOnce({ ...publicSettings, password_reset_enabled: true })
+    const wrapper = mountLogin()
+    await flushPromises()
+
+    expect(wrapper.get('header').text()).toContain('Test Gateway')
+    expect(wrapper.get('footer').text()).toContain('Test Gateway')
+    expect(wrapper.get('h2').text()).toBe('auth.welcomeBack')
+    expect(wrapper.find('.subtitle').exists()).toBe(false)
+    expect(wrapper.get('h1').text()).toContain('Configured subtitle')
+    expect(wrapper.get('header img').attributes('src')).toBe('/test-brand.svg')
+    expect(wrapper.text()).toContain('auth.forgotPassword')
+    expect(wrapper.get('#password').attributes('type')).toBe('password')
+    await wrapper.get('[aria-label="auth.showPassword"]').trigger('click')
+    expect(wrapper.get('#password').attributes('type')).toBe('text')
+  })
+
+  it('renders localized validation feedback and clears it on input', async () => {
+    const wrapper = mountLogin()
+    await flushPromises()
+    await wrapper.get('form').trigger('submit')
+    expect(wrapper.get('#email-error').text()).toBe('auth.emailRequired')
+    expect(wrapper.get('#password-error').text()).toBe('auth.passwordRequired')
+    await wrapper.get('#email').setValue('invalid')
+    expect(wrapper.find('#email-error').exists()).toBe(false)
+    await wrapper.get('form').trigger('submit')
+    expect(wrapper.get('#email-error').text()).toBe('auth.invalidEmail')
+  })
+
   it('shows the registration entry when registration is enabled', async () => {
     const wrapper = mountLogin()
     await flushPromises()
 
-    expect(wrapper.text()).toContain('auth.signUp')
+    expect(wrapper.text()).toContain('auth.signUpNow')
   })
 
   it('hides the registration entry when registration is disabled', async () => {
@@ -113,6 +145,6 @@ describe('LoginView registration entry', () => {
     const wrapper = mountLogin()
     await flushPromises()
 
-    expect(wrapper.text()).not.toContain('auth.signUp')
+    expect(wrapper.text()).not.toContain('auth.signUpNow')
   })
 })

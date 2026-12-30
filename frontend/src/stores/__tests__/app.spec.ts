@@ -396,6 +396,23 @@ describe('useAppStore', () => {
       consoleError.mockRestore()
     })
 
+    it('keeps the display brand on injected config, cache hits and forced refreshes', async () => {
+      const store = useAppStore()
+      const defaults = createPublicSettings({ site_name: 'Sub2API' })
+      window.__APP_CONFIG__ = defaults
+      store.initFromInjectedConfig()
+      expect(store.siteName).toBe('RelayAPI')
+      await store.fetchPublicSettings()
+      expect(store.siteName).toBe('RelayAPI')
+      vi.mocked(getPublicSettings).mockResolvedValueOnce(createPublicSettings({ site_name: 'Custom' }))
+      await store.fetchPublicSettings(true)
+      expect(store.siteName).toBe('Custom')
+      vi.mocked(getPublicSettings).mockResolvedValueOnce(defaults)
+      await store.fetchPublicSettings(true)
+      expect(store.siteName).toBe('RelayAPI')
+      expect(defaults.site_name).toBe('Sub2API')
+    })
+
     it('从 window.__APP_CONFIG__ 初始化', () => {
       const windowAny = window as any
       windowAny.__APP_CONFIG__ = {

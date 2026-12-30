@@ -1,32 +1,32 @@
 import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-
 import { describe, expect, it } from 'vitest'
+import { DEFAULT_SITE_LOGO, resolveSiteLogo } from '@/utils/branding'
 
 const dir = dirname(fileURLToPath(import.meta.url))
-const sidebarSource = readFileSync(resolve(dir, '../AppSidebar.vue'), 'utf8')
-const homeViewSource = readFileSync(resolve(dir, '../../../views/HomeView.vue'), 'utf8')
-const keyUsageViewSource = readFileSync(resolve(dir, '../../../views/KeyUsageView.vue'), 'utf8')
 
 describe('site_logo sanitization', () => {
-  it('AppSidebar imports sanitizeUrl and applies it to siteLogo', () => {
-    expect(sidebarSource).toContain("import { sanitizeUrl } from '@/utils/url'")
-    expect(sidebarSource).toContain('sanitizeUrl(appStore.siteLogo')
+  it.each([
+    '../AppSidebar.vue',
+    '../AuthLayout.vue',
+    '../../modelPlaza/PlazaNavBar.vue',
+    '../../../views/HomeView.vue',
+    '../../../views/KeyUsageView.vue',
+    '../../../views/auth/LoginLayout.vue',
+    '../../../views/public/LegalDocumentView.vue'
+  ])('%s uses the shared logo sanitizer', (file) => {
+    const source = readFileSync(resolve(dir, file), 'utf8')
+    expect(source).toMatch(/computed\(\(\) => resolveSiteLogo\(/)
   })
 
-  it('HomeView applies sanitizeUrl to siteLogo', () => {
-    expect(homeViewSource).toContain('sanitizeUrl(appStore.cachedPublicSettings?.site_logo || appStore.siteLogo')
-  })
+  it.each(['javascript:alert(1)', '//example.org/icon', 'data:text/html,unsafe', ''])(
+    'falls back to the bundled icon for %s',
+    (url) => expect(resolveSiteLogo(url)).toBe(DEFAULT_SITE_LOGO)
+  )
 
-  it('KeyUsageView applies sanitizeUrl to siteLogo', () => {
-    expect(keyUsageViewSource).toContain('sanitizeUrl(appStore.cachedPublicSettings?.site_logo || appStore.siteLogo')
-  })
-
-  it('all three pass allowRelative and allowDataUrl options', () => {
-    for (const src of [sidebarSource, homeViewSource, keyUsageViewSource]) {
-      expect(src).toContain('allowRelative: true')
-      expect(src).toContain('allowDataUrl: true')
-    }
-  })
+  it.each(['/custom.svg', 'data:image/png,example', 'https://example.org/logo.png'])(
+    'preserves a configured image at %s',
+    (url) => expect(resolveSiteLogo(url)).toBe(url)
+  )
 })

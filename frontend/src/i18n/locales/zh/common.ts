@@ -218,6 +218,14 @@ export default {
 
   // Auth
   auth: {
+    loginAlternatives: '其他登录方式',
+    relayHeadline: '一个入口，',
+    relayTagline: '连接多种 AI 模型。',
+    gatewayLabel: '模型接入网关',
+    loginLanguage: '切换语言',
+    signUpNow: '立即注册',
+    showPassword: '显示密码',
+    hidePassword: '隐藏密码',
     welcomeBack: '欢迎回来',
     signInToAccount: '登录您的账户以继续',
     signIn: '登录',

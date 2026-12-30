@@ -24,6 +24,11 @@ func init() {
 }
 
 func TestInjectSiteTitle(t *testing.T) {
+	t.Run("keeps_bundled_brand_for_upstream_default", func(t *testing.T) {
+		html := []byte(`<title>RelayAPI - AI API Gateway</title>`)
+		assert.Equal(t, html, injectSiteTitle(html, []byte(`{"site_name":" Sub2API "}`)))
+	})
+
 	t.Run("replaces_title_with_site_name", func(t *testing.T) {
 		html := []byte(`<html><head><title>Sub2API - AI API Gateway</title></head><body></body></html>`)
 		settingsJSON := []byte(`{"site_name":"MyCustomSite"}`)

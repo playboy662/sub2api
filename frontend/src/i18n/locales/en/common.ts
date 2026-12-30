@@ -218,9 +218,17 @@ export default {
 
   // Auth
   auth: {
-    welcomeBack: 'Welcome Back',
+    loginAlternatives: 'Or continue with',
+    relayHeadline: 'One gateway.',
+    relayTagline: 'Multiple AI models.',
+    gatewayLabel: 'AI MODEL GATEWAY',
+    loginLanguage: 'Switch language',
+    signUpNow: 'Sign up now',
+    showPassword: 'Show password',
+    hidePassword: 'Hide password',
+    welcomeBack: 'Welcome back',
     signInToAccount: 'Sign in to your account to continue',
-    signIn: 'Sign In',
+    signIn: 'Sign in',
     signingIn: 'Signing in...',
     passkeySignIn: 'Sign in with a passkey',
     passkeySigningIn: 'Waiting for passkey...',

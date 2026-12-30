@@ -292,7 +292,12 @@ func injectSiteTitle(html, settingsJSON []byte) []byte {
 	var cfg struct {
 		SiteName string `json:"site_name"`
 	}
-	if err := json.Unmarshal(settingsJSON, &cfg); err != nil || cfg.SiteName == "" {
+	if err := json.Unmarshal(settingsJSON, &cfg); err != nil {
+		return html
+	}
+	// Keep the bundled brand when the upstream default is injected.
+	cfg.SiteName = strings.TrimSpace(cfg.SiteName)
+	if cfg.SiteName == "" || strings.EqualFold(cfg.SiteName, "Sub2API") {
 		return html
 	}
 

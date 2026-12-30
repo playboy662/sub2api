@@ -1,81 +1,81 @@
 <template>
-  <AuthLayout>
-    <div class="space-y-6">
-      <!-- Title -->
-      <div class="text-center">
-        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
-          {{ t('auth.welcomeBack') }}
-        </h2>
-        <p class="mt-2 text-sm text-gray-500 dark:text-dark-400">
-          {{ t('auth.signInToAccount') }}
-        </p>
-      </div>
+  <LoginLayout>
+    <div>
+      <h2>{{ t('auth.welcomeBack') }}</h2>
       <!-- Login Form -->
-      <form @submit.prevent="handleLogin" class="space-y-5">
+      <form novalidate @submit.prevent="handleLogin" class="login-form">
         <!-- Email Input -->
         <div>
-          <label for="email" class="input-label">
+          <label for="email" class="input-label mb-2.5">
             {{ t('auth.emailLabel') }}
           </label>
           <div class="relative">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-              <Icon name="mail" size="md" class="text-gray-400 dark:text-dark-500" />
+            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+              <Icon name="mail" size="md" class="text-[#b9cbe8]" />
             </div>
             <input
               id="email"
+              :aria-invalid="!!errors.email"
+              :aria-describedby="errors.email ? 'email-error' : undefined"
+              @input="errors.email = ''"
               v-model="formData.email"
               type="email"
               required
               autofocus
               autocomplete="email"
               :disabled="authActionDisabled"
-              class="input pl-11"
+              class="input pl-[50px]"
               :class="{ 'input-error': errors.email }"
               :placeholder="t('auth.emailPlaceholder')"
             />
           </div>
+          <p v-if="errors.email" id="email-error" class="field-error" role="alert">{{ t(errors.email) }}</p>
         </div>
 
         <!-- Password Input -->
         <div>
-          <label for="password" class="input-label">
-            {{ t('auth.passwordLabel') }}
-          </label>
+          <div class="mb-2.5 flex items-center justify-between">
+            <label for="password" class="input-label mb-0">
+              {{ t('auth.passwordLabel') }}
+            </label>
+            <router-link
+              v-if="passwordResetEnabled && !backendModeEnabled"
+              to="/forgot-password"
+              class="text-sm lg:text-[15px] font-medium text-[#9acaff] transition-colors hover:text-sky-100"
+            >
+              {{ t('auth.forgotPassword') }}
+            </router-link>
+          </div>
           <div class="relative">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-              <Icon name="lock" size="md" class="text-gray-400 dark:text-dark-500" />
+            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+              <Icon name="lock" size="md" class="text-[#b9cbe8]" />
             </div>
             <input
               id="password"
+              :aria-invalid="!!errors.password"
+              :aria-describedby="errors.password ? 'password-error' : undefined"
+              @input="errors.password = ''"
               v-model="formData.password"
               :type="showPassword ? 'text' : 'password'"
               required
               autocomplete="current-password"
               :disabled="authActionDisabled"
-              class="input pl-11 pr-11"
+              class="input pl-[50px] pr-11"
               :class="{ 'input-error': errors.password }"
               :placeholder="t('auth.passwordPlaceholder')"
             />
             <button
               type="button"
+              :aria-label="t(showPassword ? 'auth.hidePassword' : 'auth.showPassword')"
               @click="showPassword = !showPassword"
               :disabled="authActionDisabled"
-              class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-gray-400 transition-colors hover:text-gray-600 dark:hover:text-dark-300"
+              class="absolute inset-y-0 right-0 flex items-center pr-4 text-[#b9cbe8] transition-colors hover:text-gray-600 dark:hover:text-dark-300"
             >
               <Icon v-if="showPassword" name="eyeOff" size="md" />
               <Icon v-else name="eye" size="md" />
             </button>
           </div>
-          <div class="mt-1 flex items-center justify-between">
-            <span></span>
-            <router-link
-              v-if="passwordResetEnabled && !backendModeEnabled"
-              to="/forgot-password"
-              class="text-sm font-medium text-primary-600 transition-colors hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300"
-            >
-              {{ t('auth.forgotPassword') }}
-            </router-link>
-          </div>
+          <p v-if="errors.password" id="password-error" class="field-error" role="alert">{{ t(errors.password) }}</p>
         </div>
 
         <!-- Turnstile Widget -->
@@ -101,11 +101,11 @@
         <button
           type="submit"
           :disabled="authActionDisabled || (turnstileEnabled && !turnstileToken)"
-          class="btn btn-primary w-full"
+          class="btn submit-login w-full"
         >
           <svg
             v-if="isLoading"
-            class="-ml-1 mr-2 h-4 w-4 animate-spin text-white"
+            class="-ml-1 mr-2 h-4 w-4 animate-spin text-current"
             fill="none"
             viewBox="0 0 24 24"
           >
@@ -123,8 +123,8 @@
               d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
             ></path>
           </svg>
-          <Icon v-else name="login" size="md" class="mr-2" />
           {{ isLoading ? t('auth.signingIn') : t('auth.signIn') }}
+          <Icon v-if="!isLoading" name="arrowRight" size="md" class="ml-1" />
         </button>
 
         <LoginAgreementPrompt
@@ -139,13 +139,13 @@
           @open="showAgreementModal = true"
         />
 
-        <div v-if="showPasskeyLogin || showOAuthLogin" class="space-y-3 pt-1">
-          <div class="flex items-center gap-3">
-            <div class="h-px flex-1 bg-gray-200 dark:bg-dark-700"></div>
-            <span class="text-xs text-gray-500 dark:text-dark-400">
-              {{ t('auth.oauthOrContinue') }}
+        <div v-if="showPasskeyLogin || showOAuthLogin" class="alternatives space-y-4 lg:space-y-[17px]">
+          <div class="flex items-center gap-[15px]">
+            <div class="h-px flex-1 bg-[#bfceeb35]"></div>
+            <span class="text-[13px] leading-[18px] text-[#acbed7] lg:text-sm">
+              {{ t('auth.loginAlternatives') }}
             </span>
-            <div class="h-px flex-1 bg-gray-200 dark:bg-dark-700"></div>
+            <div class="h-px flex-1 bg-[#bfceeb35]"></div>
           </div>
 
           <button
@@ -160,6 +160,7 @@
           </button>
 
           <EmailOAuthButtons
+            class="email-providers"
             :disabled="authActionDisabled"
             :github-enabled="githubOAuthEnabled"
             :google-enabled="googleOAuthEnabled"
@@ -198,17 +199,17 @@
 
     <!-- Footer -->
     <template v-if="!backendModeEnabled && publicSettingsLoaded && registrationEnabled" #footer>
-      <p class="text-gray-500 dark:text-dark-400">
+      <p class="text-[#c2cee1]">
         {{ t('auth.dontHaveAccount') }}
         <router-link
           to="/register"
-          class="font-medium text-primary-600 transition-colors hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300"
+          class="ml-1 font-medium text-[#9acaff] transition-colors hover:text-sky-100"
         >
-          {{ t('auth.signUp') }}
+          {{ t('auth.signUpNow') }}
         </router-link>
       </p>
     </template>
-  </AuthLayout>
+  </LoginLayout>
 
   <!-- 2FA Modal -->
   <TotpLoginModal
@@ -225,7 +226,7 @@
 import { computed, ref, reactive, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { AuthLayout } from '@/components/layout'
+import LoginLayout from './LoginLayout.vue'
 import LinuxDoOAuthSection from '@/components/auth/LinuxDoOAuthSection.vue'
 import DingTalkOAuthSection from '@/components/auth/DingTalkOAuthSection.vue'
 import OidcOAuthSection from '@/components/auth/OidcOAuthSection.vue'
@@ -336,10 +337,6 @@ const errors = reactive({
   turnstile: ''
 })
 
-const validationToastMessage = computed(
-  () => errors.email || errors.password || errors.turnstile || ''
-)
-
 const agreementGateActive = computed(
   () => loginAgreementEnabled.value && !agreementAccepted.value
 )
@@ -363,7 +360,7 @@ const showOAuthLogin = computed(
       googleOAuthEnabled.value)
 )
 
-watch(validationToastMessage, (value, previousValue) => {
+watch(() => errors.turnstile, (value, previousValue) => {
   if (value && value !== previousValue) {
     appStore.showError(value)
   }
@@ -515,7 +512,7 @@ async function acquireActionProof(): Promise<boolean> {
 
 // ==================== Validation ====================
 
-function validateForm(): boolean {
+function validateForm(invalidEmailType: boolean): boolean {
   // Reset errors
   errors.email = ''
   errors.password = ''
@@ -533,19 +530,19 @@ function validateForm(): boolean {
 
   // Email validation
   if (!formData.email.trim()) {
-    errors.email = t('auth.emailRequired')
+    errors.email = 'auth.emailRequired'
     isValid = false
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-    errors.email = t('auth.invalidEmail')
+  } else if (invalidEmailType || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    errors.email = 'auth.invalidEmail'
     isValid = false
   }
 
   // Password validation
   if (!formData.password) {
-    errors.password = t('auth.passwordRequired')
+    errors.password = 'auth.passwordRequired'
     isValid = false
   } else if (formData.password.length < 6) {
-    errors.password = t('auth.passwordMinLength')
+    errors.password = 'auth.passwordMinLength'
     isValid = false
   }
 
@@ -560,12 +557,16 @@ function validateForm(): boolean {
 
 // ==================== Form Handlers ====================
 
-async function handleLogin(): Promise<void> {
+async function handleLogin(event: Event): Promise<void> {
   // Clear previous error
   errorMessage.value = ''
 
   // Validate form
-  if (!validateForm()) {
+  const form = event.currentTarget as HTMLFormElement
+  const email = form.querySelector<HTMLInputElement>('#email')
+  if (!validateForm(!!email?.validity.typeMismatch)) {
+    if (errors.email) email?.focus()
+    else if (errors.password) form.querySelector<HTMLInputElement>('#password')?.focus()
     return
   }
 
@@ -734,14 +735,78 @@ function handle2FACancel(): void {
 </script>
 
 <style scoped>
-.fade-enter-active,
-.fade-leave-active {
-  transition: all 0.3s ease;
+h2 {
+  font-size: 27px;
+  line-height: 1.25;
+  font-weight: 620;
+  letter-spacing: -.8px;
 }
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-  transform: translateY(-8px);
+.login-form { margin-top: 26px; }
+.field-error { margin-top: 8px; font-size: 14px; line-height: 1.4; color: #ffb6c3; }
+.input-label {
+  color: #e9f0ff;
+  font-weight: 490;
+  line-height: 20px;
+}
+.input {
+  height: 50px;
+  font-size: 16px;
+  border-radius: 11px;
+  background: #040d2270;
+  border-color: #bfdaff38;
+  color: white;
+  box-shadow: none;
+}
+.input::placeholder { color: #a3b4d0; }
+.input:focus {
+  border-color: #7acfff;
+  box-shadow: 0 0 0 4px #5fcaff21;
+}
+.input-error,
+.input-error:focus,
+.input:user-invalid {
+  border-color: #ff8595;
+  box-shadow: 0 0 0 4px #ff85951a;
+}
+.login-form > * + * { margin-top: 20px; }
+form .submit-login {
+  margin-top: 24px;
+  height: 50px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  background: #2462e8;
+  box-shadow: none;
+}
+.submit-login:hover:not(:disabled) { filter: brightness(1.1); }
+form .alternatives { margin-top: 22px; }
+.email-providers :deep(.grid) {
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  grid-template-columns: none;
+  gap: 14px;
+}
+.email-providers :deep(.btn) {
+  height: 47px;
+  padding-inline: 6px;
+  gap: 11px;
+  font-size: 15px;
+  background: #acc6ff0d;
+  color: #f6faff;
+  border-color: #bbd6ff40;
+  border-radius: 11px;
+}
+.email-providers :deep(.btn:hover) { background: #acc6ff24; }
+@media (min-width: 1024px) {
+  h2 { font-size: 32px; }
+  .login-form { margin-top: 30px; }
+  .input-label { font-size: 15px; line-height: 21px; }
+  .input { height: 53px; }
+  .login-form > * + * { margin-top: 22px; }
+  form .submit-login { height: 54px; margin-top: 28px; }
+  form .alternatives { margin-top: 26px; }
+  .email-providers :deep(.btn) { height: 49px; font-size: 16px; }
 }
 </style>

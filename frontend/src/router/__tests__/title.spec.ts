@@ -21,8 +21,9 @@ describe('resolveDocumentTitle', () => {
   })
 
   it('站点名为空时，回退默认站点名', () => {
-    expect(resolveDocumentTitle('Dashboard', '')).toBe('Dashboard - Sub2API')
-    expect(resolveDocumentTitle(undefined, '   ')).toBe('Sub2API')
+    expect(resolveDocumentTitle('Dashboard', '')).toBe('Dashboard - RelayAPI')
+    expect(resolveDocumentTitle(undefined, '   ')).toBe('RelayAPI')
+    expect(resolveDocumentTitle('Home', ' Sub2API ')).toBe('Home - RelayAPI')
   })
 
   it('站点名变更时仅影响后续路由标题计算', () => {
